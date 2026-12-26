@@ -25,6 +25,12 @@ Theorem 1.1 is stated both existentially and with the formulas for every measure
 Corollaries 4.1 and 4.2 use the ultrapower, induced map and retraction definitions in `BaillonL1/Ultrapower.lean`. They are proved in the project outside `Challenge.lean`.
 Theorem 1.3 uses compact families of test functions. Its transport proof in Section 5 and Remark 2.1 are outside the formalization.
 
+## Scope of the bounds
+
+For each positive integer `k`, Theorem 1.3 constructs commuting isometric embeddings of a nonempty closed convex set of diameter one in a real Banach space. For all points `x, y` in that set, the sum of the distances from the `Tᵢ x` to `y` is at least `k − 1`. Thus the infimum of the largest displacement is at least `1 − 1/k`. This construction for arbitrary `k` does not assert that the space is L¹.
+
+For any nonempty convex set of diameter at most one in a real normed space, the reverse bound on the infimum follows from approximate fixed points of the average. Neither commutativity nor completeness is needed for this implication. A weighted average gives simultaneous strict displacement bounds `‖Tᵢ x − x‖ < rᵢ` for any nonexpansive self-maps whenever each `rᵢ ≤ 1` and their sum exceeds `k − 1`. These assumptions imply positivity. One family from Theorem 1.3 rules out every smaller sum and equality. The paper states these results for `k ≥ 2`.
+
 ## Files
 
 Files in `BaillonL1`:
@@ -68,7 +74,7 @@ import Solution
 #print axioms BaillonL1.corollary_4_2
 ```
 
-The project uses Lean 4.34.0 and mathlib v4.34.0.
+The project uses Lean 4.36.0 and mathlib v4.36.0.
 
 ## Credits
 

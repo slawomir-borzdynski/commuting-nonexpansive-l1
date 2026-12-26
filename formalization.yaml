@@ -28,17 +28,24 @@ sources:
     contributors:
       - name: "Sławomir Borzdyński"
         role: "Contributor and supervisor of the AI-generated paper"
-    type: original-proof
-    relationship: other
-    note: "The paper with the informal proofs. The numbering of the theorems is the same."
+    type: paper
+    relationship: formalizes
+    location: "Accompanying manuscript dated December 26, 2026, Sections 1–5."
+    note: >-
+      The theorem numbers are those of the manuscript. The Lean proof of Theorem 1.3
+      uses test functions in place of transport costs. The manuscript had no public
+      identifier when this version of the formalization was prepared.
   - title: "Commuting isometric embeddings without common approximate fixed points"
     contributors:
       - name: "Peter Graham"
         role: "Contributor"
     id: "doi:10.5281/zenodo.25574144"
     type: paper
-    relationship: background
-    note: "A negative answer to Baillon’s question for two isometric embeddings."
+    relationship: adapts
+    location: "Hexagon 2612.06633v1, Theorem 1 and Sections 2–3."
+    note: >-
+      Graham proves the two-map separation theorem. Theorem 1.3 extends the construction
+      to k maps, with a bound on the sum of distances to every point.
   - title: "Approximate fixed points of nonexpansive maps"
     authors:
       - "W. A. Kirk"
@@ -56,8 +63,10 @@ sources:
     authors:
       - "G. Schechtman"
     type: paper
-    relationship: background
+    relationship: adapts
+    id: "doi:10.1090/S0002-9939-1982-0640234-3"
     location: "Proc. Amer. Math. Soc. 84 (1982), 373-376"
+    note: "The subgraph isometry is used with complementation to obtain the pair in Theorem 1.1."
   - title: "Remarks on the example of Alspach"
     authors:
       - "R. Sine"
@@ -74,9 +83,9 @@ sources:
   - title: "Remarks on some problems in metric fixed point theory"
     authors:
       - "Kazimierz Goebel"
-    type: workshop notes
+    type: other
     relationship: background
-    location: "https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf"
+    location: "Workshop notes (2012), https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf"
     note: "The bound for sphere retractions on p. 5 and Problem 16 on p. 7."
 
 related_formalizations:
@@ -107,7 +116,7 @@ automation:
       tool_setup: >-
         AI generated the paper and proofs under the contributor's supervision. Claude generated
         the initial Lean project. Codex reviewed the paper, generalized the subgraph construction,
-        added Corollaries 1.4 and 4.2, and checked the updated project locally.
+        added Corollaries 1.4 and 4.2, and checked the updated project locally on Lean 4.36.0.
 
 fidelity:
   divergences: >-

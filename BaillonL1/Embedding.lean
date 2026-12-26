@@ -26,7 +26,7 @@ lemma exists_split (J : Type) [Countable J] [Nonempty J] [MeasurableSpace J]
   let μ : Measure J := Measure.sum fun j ↦ (p j : ℝ≥0∞) • Measure.dirac j
   have hμ : ∀ j, μ {j} ≠ 0 := fun j hj ↦ by
     rw [Measure.sum_apply _ (measurableSet_singleton j)] at hj
-    simpa [(hp j).ne'] using ENNReal.tsum_eq_zero.1 hj j
+    simpa [(hp j).ne'] using tsum_eq_zero_iff.1 hj j
   have h1 : μ univ ≠ ∞ := by
     rw [Measure.sum_apply _ MeasurableSet.univ]
     simpa using hs.ne_top
@@ -64,17 +64,17 @@ lemma glue_meas (x : ∀ _ : J, Lp ℝ 1 (volume : Measure I)) : Measurable (glu
 
 lemma lintegral_glue (x : ∀ _ : J, Lp ℝ 1 (volume : Measure I)) :
     ∫⁻ t, ‖glue x (split J t)‖ₑ = ∑' j, ‖x j‖ₑ := by
-  rw [split_mp.lintegral_comp (f := fun z ↦ ‖glue x z‖ₑ) (glue_meas x).enorm,
-    lintegral_prod _ (glue_meas x).enorm.aemeasurable, lintegral_countable']
+  rw [split_mp.lintegral_comp (f := fun z ↦ ‖glue x z‖ₑ) (glue_meas x).eNorm,
+    lintegral_prod _ (glue_meas x).eNorm.aemeasurable, lintegral_countable']
   refine tsum_congr fun j ↦ ?_
   have h0 : (idx J).real {j} ≠ 0 := by
     simp [Measure.real, ENNReal.toReal_eq_zero_iff, idx_ne j]
   have h1 : ‖((idx J).real {j})⁻¹‖ₑ * idx J {j} = 1 := by
-    rw [enorm_inv h0, Real.enorm_of_nonneg measureReal_nonneg, ofReal_measureReal]
+    rw [eNorm_inv h0, Real.eNorm_of_nonneg measureReal_nonneg, ofReal_measureReal]
     exact ENNReal.inv_mul_cancel (idx_ne j) (measure_ne_top _ _)
-  simp only [glue, enorm_mul]
-  rw [lintegral_const_mul _ (Lp.stronglyMeasurable (x j)).measurable.enorm, mul_right_comm, h1,
-    one_mul, Lp.enorm_def, eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable _)]
+  simp only [glue, eNorm_mul]
+  rw [lintegral_const_mul _ (Lp.stronglyMeasurable (x j)).measurable.eNorm, mul_right_comm, h1,
+    one_mul, Lp.eNorm_def, eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable _)]
 
 /-- The points of the `ℓ¹`-sum. -/
 abbrev Sum1 (J : Type) : Type := lp (fun _ : J ↦ Lp ℝ 1 (volume : Measure I)) 1
@@ -87,8 +87,8 @@ lemma enorm_sum1 (x : Sum1 J) : ∑' j, ‖x j‖ₑ = ‖x‖ₑ := by
 
 lemma integrable_glue (x : Sum1 J) : Integrable (fun t ↦ glue x (split J t)) := by
   refine ⟨((glue_meas x).comp split_mp.measurable).aestronglyMeasurable, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm, lintegral_glue, enorm_sum1]
-  exact enorm_lt_top
+  rw [hasFiniteIntegral_iff_eNorm, lintegral_glue, enorm_sum1]
+  exact eNorm_lt_top
 
 /-- A property which holds almost everywhere on each copy of the interval holds almost everywhere
 after splitting. -/
@@ -124,6 +124,6 @@ def embed (J : Type) [Countable J] [Nonempty J] [MeasurableSpace J] [DiscreteMea
     change ‖(integrable_glue x).toL1 _‖ = _
     rw [Integrable.norm_toL1_eq_lintegral_norm]
     simp_rw [ofReal_norm]
-    rw [lintegral_glue, enorm_sum1, toReal_enorm]
+    rw [lintegral_glue, enorm_sum1, toReal_eNorm]
 
 end BaillonL1
