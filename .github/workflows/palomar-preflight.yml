@@ -10,9 +10,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: 'slawomir-borzdynski/commuting-nonexpansive-l1'
-      commit: '73b0af920778728a33eae513fe8951cee5d6a665'
+      commit: '980342b5ec1977061c53cc0d08dc6849c331b93a'
       pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
-      request_id: 'p11a073b0af9'
+      request_id: 'p11a3980342b'
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
