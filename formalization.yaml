@@ -1,0 +1,162 @@
+version: v0.4
+
+project:
+  name: "Commuting nonexpansive maps in L₁ without common approximate fixed points"
+  description: >-
+    Theorem 1.1 gives commuting isometric embeddings of a weakly compact order interval in
+    L¹[0,1] whose values at every point are at distance one. Theorem 1.2 answers Kirk's question
+    with two maps that strictly decrease distances on a closed convex set in L¹[0,1].
+    Theorem 1.3 extends Graham's two-map example to k maps, with optimal bound 1 - 1/k.
+    Corollary 1.4 gives a sharp criterion for individual tolerances. Corollaries 4.1 and 4.2
+    exclude retractions with Lipschitz constant below three onto either induced fixed point set.
+  authors:
+    - "Sławomir Borzdyński"
+  responsible_maintainers:
+    - "Sławomir Borzdyński"
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.FA
+  msc2020:
+    - 47H10
+    - 47H09
+    - 46E30
+
+sources:
+  - title: "Commuting nonexpansive maps in L₁ without common approximate fixed points"
+    contributors:
+      - name: "Sławomir Borzdyński"
+        role: "Contributor and supervisor of the AI-generated paper"
+    type: original-proof
+    relationship: other
+    note: "The paper with the informal proofs. The numbering of the theorems is the same."
+  - title: "Commuting isometric embeddings without common approximate fixed points"
+    contributors:
+      - name: "Peter Graham"
+        role: "Contributor"
+    id: "doi:10.5281/zenodo.25574144"
+    type: paper
+    relationship: background
+    note: "A negative answer to Baillon’s question for two isometric embeddings."
+  - title: "Approximate fixed points of nonexpansive maps"
+    authors:
+      - "W. A. Kirk"
+    type: paper
+    relationship: background
+    location: "Fixed Point Theory 10 (2009), 275-288"
+    note: "Question 1 is the question of Baillon. Theorem 1.2 answers Question 2."
+  - title: "A fixed point free nonexpansive map"
+    authors:
+      - "D. E. Alspach"
+    type: paper
+    relationship: background
+    location: "Proc. Amer. Math. Soc. 82 (1981), 423-424"
+  - title: "On commuting families of nonexpansive operators"
+    authors:
+      - "G. Schechtman"
+    type: paper
+    relationship: background
+    location: "Proc. Amer. Math. Soc. 84 (1982), 373-376"
+  - title: "Remarks on the example of Alspach"
+    authors:
+      - "R. Sine"
+    type: paper
+    relationship: background
+    location: "Nonlinear Analysis and Applications, Lecture Notes in Pure and Appl. Math. 80, Dekker, 1982, 237-241"
+
+  - title: "On the structure of fixed point sets of nonexpansive mappings"
+    authors:
+      - "Andrzej Wiśnicki"
+    type: paper
+    relationship: background
+    location: "Wykłady z Analizy Nieliniowej 3 (2002), 169–174, question on p. 170"
+  - title: "Remarks on some problems in metric fixed point theory"
+    authors:
+      - "Kazimierz Goebel"
+    type: workshop notes
+    relationship: background
+    location: "https://www.cs.ubbcluj.ro/~fptac/images/Workshop/Goebel.pdf"
+    note: "The bound for sphere retractions on p. 5 and Problem 16 on p. 7."
+
+related_formalizations:
+  - id: "https://github.com/6/clank-lab/tree/commuting-isometries-v1/results/commuting-isometries"
+    relationship: adapts
+    note: >-
+      Graham's formalization of the case k = 2 of Theorem 1.3. The organization of
+      BaillonL1/Expressions.lean, a decreasing sequence of compact sets of test functions, is taken from it.
+
+status:
+  scope: >-
+    Challenge contains six statements for Theorems 1.1–1.3 and Corollary 1.4.
+    The two ultrapower corollaries 4.1 and 4.2 are proved in BaillonL1.Main outside Challenge.
+    Remark 2.1 and the transport proof in Section 5 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Claude (Anthropic)"
+        - "Codex (OpenAI)"
+      tool_setup: >-
+        AI generated the paper and proofs under the contributor's supervision. Claude generated
+        the initial Lean project. Codex reviewed the paper, generalized the subgraph construction,
+        added Corollaries 1.4 and 4.2, and checked the updated project locally.
+
+fidelity:
+  divergences: >-
+    The maps are defined on the ambient space with conditions restricted to the convex set.
+    Theorem 1.1 has both an existence statement and a version with the formulas for every
+    admissible parametrization. Theorem 1.3 uses compact families of test functions in Lean.
+    The upper bounds also hold without closedness or completeness. The k-map results allow k = 1.
+    The ultrapower is constructed locally using a separation quotient of bounded sequences.
+
+review:
+  status: self-assessed
+  notes: >-
+    AI review of the statements and arguments, local Lean build, axiom checks and kernel replay.
+    No independent human review or Palomar verification is claimed.
+
+alignment:
+  namespace: BaillonL1
+  statements:
+    - source: "Theorem 1.1"
+      lean: BaillonL1.theorem_1_1
+      module: BaillonL1.Main
+      status: proved
+    - source: "Theorem 1.1, formulas for every parametrization"
+      lean: BaillonL1.theorem_1_1_for
+      module: BaillonL1.Main
+      status: proved
+    - source: "Theorem 1.2"
+      lean: BaillonL1.theorem_1_2
+      module: BaillonL1.Main
+      status: proved
+    - source: "Theorem 1.3, existence"
+      lean: BaillonL1.theorem_1_3
+      module: BaillonL1.Main
+      status: proved
+    - source: "Theorem 1.3, optimality"
+      lean: BaillonL1.theorem_1_3_optimal
+      module: BaillonL1.Main
+      status: proved
+    - source: "Corollary 1.4"
+      lean: BaillonL1.corollary_1_4
+      module: BaillonL1.Main
+      status: proved
+    - source: "Corollary 4.1"
+      lean: BaillonL1.corollary_4_1
+      module: BaillonL1.Main
+      status: proved
+      note: "Not among the compared statements."
+    - source: "Corollary 4.2"
+      lean: BaillonL1.corollary_4_2
+      module: BaillonL1.Main
+      status: proved
+      note: "Not among the compared statements."

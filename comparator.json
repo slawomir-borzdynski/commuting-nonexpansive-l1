@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BaillonL1.theorem_1_1",
+    "BaillonL1.theorem_1_1_for",
+    "BaillonL1.theorem_1_2",
+    "BaillonL1.theorem_1_3",
+    "BaillonL1.theorem_1_3_optimal",
+    "BaillonL1.corollary_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
